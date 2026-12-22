@@ -15,21 +15,30 @@ public class PowerUp : MonoBehaviour
 
         if (powerUpImageRenderer != null)
         {
-            powerUpImageRenderer.sprite = powerUp.powerUpImage;
+            if (powerUp.powerUpImageSquare != null)
+            {
+                powerUpImageRenderer.sprite = powerUp.powerUpImageSquare;
 
-        
-            powerUpImageRenderer.sortingLayerName = "Default";
-            powerUpImageRenderer.sortingOrder = 50; 
+    
+                powerUpImageRenderer.sortingLayerName = "MenuSuperior";
+                powerUpImageRenderer.sortingOrder = 50;
+            }
+            else
+            {
+                Debug.LogWarning($" El PowerUp '{powerUp.name}' NO tiene asignada la imagen CUADRADA en el Inspector.");
+            }
         }
 
         if (powerUpTextRenderer != null)
         {
             powerUpTextRenderer.text = powerUp.powerUpText;
-            powerUpTextRenderer.sortingOrder = 51; 
+
+       
+            powerUpTextRenderer.sortingLayerID = SortingLayer.NameToID("MenuSuperior");
+            powerUpTextRenderer.sortingOrder = 51;
         }
     }
 
-   
     public void OnCardClicked()
     {
         if (powerUpInfo == null) return;
@@ -39,7 +48,6 @@ public class PowerUp : MonoBehaviour
             PowerUpManager.Instance.SelectPowerUp(powerUpInfo);
         }
     }
-
 
     private void OnMouseDown()
     {

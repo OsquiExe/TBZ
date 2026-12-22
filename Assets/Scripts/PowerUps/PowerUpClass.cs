@@ -9,7 +9,10 @@ public class PowerUpClass : MonoBehaviour
     [SerializeField] protected float cooldown = 5f;
     float activeTime = 0;
 
+    [SerializeField] protected int nivel = 1;
+
     private void Start() {
+        nivel = 1;
         OnCooldownEnds();
     }
 
@@ -41,4 +44,20 @@ public class PowerUpClass : MonoBehaviour
     protected virtual void OnCooldownStarts() { }
     protected virtual void OnCooldownEnds() { }
     protected virtual void OnUpdate() { }
+    protected virtual void OnUpgrade() { }
+
+    protected virtual void OnMaxUpgraded() { }
+    public void Upgrade() {
+        nivel++;
+        OnUpgrade();
+
+        if(nivel >= 4) OnMaxUpgraded();
+    }
+
+    public void Upgrade(int _n) {
+        nivel = _n;
+        OnUpgrade();
+
+        if(nivel >= 4) OnMaxUpgraded();
+    }
 }
